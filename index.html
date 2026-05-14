@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualizador PRO - Dijkstra</title>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="logo">
+            <h1>Dijkstra Visualizer</h1>
+            <span>Algoritmos & Grafos</span>
+        </div>
+
+        <div class="toolbar">
+
+            <button class="btn green" onclick="setMode('add')">
+                Crear Nodo
+            </button>
+
+            <button class="btn blue" onclick="setMode('edge')">
+                Conectar
+            </button>
+
+            <button class="btn red" onclick="setMode('delete')">
+                Eliminar
+            </button>
+
+            <button class="btn purple" onclick="runDijkstra()">
+                Ejecutar Dijkstra
+            </button>
+
+            <button class="btn gray" onclick="resetGraph()">
+                Reiniciar
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="layout">
+
+        <aside class="sidebar">
+
+            <div class="card">
+                <h3>Controles</h3>
+
+                <ul>
+                    <li>Click vacío → crear nodo</li>
+                    <li>Selecciona 2 nodos → conectar</li>
+                    <li>Modo eliminar → borrar nodo</li>
+                    <li>Ejecuta Dijkstra paso a paso</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Leyenda</h3>
+
+                <p>🔵 Nodo normal</p>
+                <p>🟡 Nodo actual</p>
+                <p>🟢 Nodo visitado</p>
+                <p>🔴 Camino corto</p>
+            </div>
+
+            <div class="card">
+                <h3>Modo Actual</h3>
+                <div id="modeIndicator" class="mode-indicator">
+                    Crear Nodo
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="canvas-container">
+            <canvas id="canvas" width="950" height="600"></canvas>
+        </section>
+
+        <aside class="sidebar">
+
+            <div class="card">
+                <h3>Paso a paso</h3>
+                <div id="steps" class="steps"></div>
+            </div>
+
+            <div class="card">
+                <h3>Distancias</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nodo</th>
+                            <th>Distancia</th>
+                            <th>Visitado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table"></tbody>
+                </table>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
